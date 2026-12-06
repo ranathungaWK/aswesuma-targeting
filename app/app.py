@@ -298,10 +298,18 @@ html{font-size:clamp(13px,1.95vh,22px)}
 /* stats page */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:.9rem 0 1.3rem}
 .tile{background:#fff;border-radius:20px;padding:1rem 1.2rem;box-shadow:0 1px 2px rgba(22,48,61,.06),0 8px 24px rgba(22,48,61,.05)}
-.tile .v{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.tile .v{font-size:2.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .tile .l{font-size:.84rem;font-weight:700;margin-top:.3rem}
 .tile .n{font-size:.76rem;color:var(--slate);margin-top:.15rem;line-height:1.35}
-.panel{min-height:calc(100vh - 24rem)}
+.panel{min-height:17.6rem}
+.panel.wide{margin-top:.9rem;min-height:0}
+.dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:.2rem 1.4rem}
+.dcell{display:grid;grid-template-columns:6.2rem 1fr 2.4rem;gap:.5rem;align-items:center;font-size:.78rem;padding:.12rem 0}
+.dcell b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcell .tr{height:.5rem;border-radius:4px;background:#E8EEF1;position:relative}
+.dcell .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.dcell span{font-size:.72rem;color:var(--slate);text-align:right;font-weight:600}
+.sw{display:inline-block;width:.6rem;height:.6rem;border-radius:3px;margin-right:.3rem;text-decoration:none}
 .panel h3{font-size:1rem;font-weight:800;margin:0 0 .15rem;padding:0}
 .panel .sub{font-size:.78rem;color:var(--slate);margin:0 0 .7rem;line-height:1.35}
 .mrow{display:grid;grid-template-columns:150px 1fr 118px;gap:.6rem;align-items:center;padding:.45rem 0;font-size:.82rem}
@@ -311,7 +319,7 @@ html{font-size:clamp(13px,1.95vh,22px)}
 .mrow.top .tr i{background:var(--sea)}
 .mrow span{white-space:nowrap;font-size:.74rem;color:var(--slate);text-align:right;font-weight:600}
 .tag{white-space:nowrap;font-size:.62rem;background:var(--sea2);color:var(--sea);padding:.08rem .4rem;border-radius:6px;margin-left:.35rem;font-weight:700}
-.lim{display:grid;gap:.8rem;margin:0;padding:0;list-style:none}
+.lim{display:grid;gap:.75rem;margin:0;padding:0;list-style:none}
 .lim li{font-size:.82rem;line-height:1.4;padding-left:1rem;position:relative}
 .lim li:before{content:"";position:absolute;left:0;top:.5rem;width:6px;height:6px;border-radius:2px;background:var(--amber)}
 .lim li b{font-weight:700}
@@ -565,49 +573,52 @@ if page == PAGES[0]:
 # ----------------------------------------------------------------------------
 else:
     ho = metrics["holdout"]
-    cb = ho[metrics["final_model"]]
-    tg = metrics["targeting_at_29_1pct"][metrics["final_model"]]
+    fm = metrics["final_model"]
+    cb, tg = ho[fm], metrics["targeting_at_29_1pct"][fm]
     reach, miss = tg["recipients reached (recall)"], tg["exclusion error"]
-    st.markdown(
-        f'<div class="tiles">'
-        f'<div class="tile"><div class="v">{cb["roc_auc"]:.2f}</div><div class="l">ROC-AUC</div><div class="n">How well it ranks recipients above others, on villages it never saw. 0.5 is chance.</div></div>'
-        f'<div class="tile"><div class="v">{cb["pr_auc"]:.2f}</div><div class="l">PR-AUC</div><div class="n">Precision across all cutoffs. Always guessing "no" scores {ho["Majority class"]["pr_auc"]:.2f}.</div></div>'
-        f'<div class="tile"><div class="v">{reach:.0f}%</div><div class="l">Recipients reached</div><div class="n">When the top {coverage:.1%} of households are flagged. Random picking reaches {coverage:.1%}.</div></div>'
-        f'<div class="tile"><div class="v">{miss:.0f}%</div><div class="l">Recipients missed</div><div class="n">Real recipients the model would not flag. About {tg["inclusion error"]:.0f}% of flagged households are not recipients.</div></div>'
-        f'</div>', unsafe_allow_html=True)
+    tile = lambda v, l, n: f'<div class="tile"><div class="v">{v}</div><div class="l">{l}</div><div class="n">{n}</div></div>'
+    st.markdown('<div class="tiles">'
+                + tile(f'{cb["roc_auc"]:.2f}', "ROC-AUC", "Ranking quality. Chance is 0.50")
+                + tile(f'{cb["pr_auc"]:.2f}', "PR-AUC", f'Precision. Guessing "no" gives {ho["Majority class"]["pr_auc"]:.2f}')
+                + tile(f"{reach:.0f}%", "Recipients reached", f"Flagging the top {coverage:.1%}. Random: {coverage:.0%}")
+                + tile(f"{miss:.0f}%", "Recipients missed", "Real recipients not flagged")
+                + '</div>', unsafe_allow_html=True)
 
     c1, c2, c3 = st.columns([5, 4, 5], gap="medium")
     with c1:
-        order = ["Logistic regression", "LightGBM", "XGBoost", metrics["final_model"], "Voting", "Stacking", "Majority class"]
+        order = ["Logistic regression", "LightGBM", "XGBoost", fm, "Voting", "Stacking", "Majority class"]
         rows = ""
         for name in sorted([o for o in order if o in ho], key=lambda n: -ho[n]["pr_auc"]):
-            final = name == metrics["final_model"]
+            final = name == fm
             tag = '<span class="tag">deployed</span>' if final else ""
             rows += (f'<div class="mrow{" top" if final else ""}"><b>{name}{tag}</b>'
                      f'<div class="tr"><i style="width:{ho[name]["pr_auc"] * 100:.1f}%"></i></div>'
                      f'<span>PR {ho[name]["pr_auc"]:.2f} / ROC {ho[name]["roc_auc"]:.2f}</span></div>')
-        st.markdown(f'<div class="panel"><h3>Models on held-out villages</h3><p class="sub">Bars show PR-AUC. A tuned logistic regression '
-                    f'matches the boosted models, so the complex model adds little here.</p>{rows}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="panel"><h3>Models on unseen villages</h3><p class="sub">Bars show PR-AUC. The simple model keeps up.</p>{rows}</div>',
+                    unsafe_allow_html=True)
     with c2:
         def bar(label, v, mx=0.8):
             return (f'<div class="mrow" style="grid-template-columns:96px 1fr 44px"><b>{label}</b><div class="tr"><i style="width:{v / mx * 100:.1f}%;background:#E08A2E"></i></div>'
                     f'<span>{v:.0%}</span></div>')
-        sec, head = metrics["miss_rate_by_sector"], metrics["miss_rate_by_head"]
-        dist = metrics["miss_rate_by_district"]
-        lo, hi = min(dist, key=dist.get), max(dist, key=dist.get)
-        body = "".join(bar(k.capitalize(), v) for k, v in sec.items()) + "".join(bar(k, v) for k, v in head.items())
-        st.markdown(f'<div class="panel"><h3>Who gets missed</h3><p class="sub">Share of real recipients the model does not flag, overall {metrics["miss_rate_overall"]:.0%}.</p>'
-                    f'{body}<div class="foot">By district it ranges from {dist[lo]:.0%} in {lo} to {dist[hi]:.0%} in {hi}.</div></div>', unsafe_allow_html=True)
+        body = "".join(bar(k.capitalize(), v) for k, v in metrics["miss_rate_by_sector"].items()) + \
+               "".join(bar(k, v) for k, v in metrics["miss_rate_by_head"].items())
+        st.markdown(f'<div class="panel"><h3>Who gets missed</h3><p class="sub">Recipients not flagged. Overall {metrics["miss_rate_overall"]:.0%}.</p>{body}</div>',
+                    unsafe_allow_html=True)
     with c3:
-        lim = [
-            ("Receipt is not eligibility.", "The model learns who gets Aswesuma now, including any mistakes in how it is given."),
-            ("No application data.", "The survey has no applications or rejections, so wrongly excluded applicants cannot be found."),
-            ("One survey round.", "Data are from late 2024 to early 2025, so patterns may drift."),
-            ("Uneven errors.", "Urban households and some districts are missed more often. Check before any use."),
-            ("Small districts.", "Several districts have under 100 households, so their results are noisy."),
-            ("Pensions.", "The pension flag only covers pensions listed as cash programmes, and answers are self-reported."),
-        ]
-        items = "".join(f"<li><b>{a}</b> {b}</li>" for a, b in lim)
-        st.markdown(f'<div class="panel"><h3>Limitations</h3><p class="sub">Read these before trusting a score.</p><ul class="lim">{items}</ul></div>', unsafe_allow_html=True)
-    st.markdown('<div class="foot">Model: CatBoost trained on 5,404 households, tested on 1,443. Data: BRIGHT Integrated Household Survey of Sri Lanka 2024-25, '
+        lim = ["Receipt is not eligibility", "No application or rejection data", "One survey round, 2024-25",
+               "Urban areas and some districts missed more", "Small districts are noisy", "Pension flag is self-reported"]
+        items = "".join(f"<li>{x}</li>" for x in lim)
+        st.markdown(f'<div class="panel"><h3>Limitations</h3><p class="sub">Read before trusting a score.</p><ul class="lim">{items}</ul></div>',
+                    unsafe_allow_html=True)
+
+    dist = metrics["miss_rate_by_district"]
+    overall = metrics["miss_rate_overall"]
+    cells = "".join(
+        f'<div class="dcell"><b>{k}</b><div class="tr"><i style="width:{v / 0.8 * 100:.1f}%;background:{"#E08A2E" if v > overall else "#9FB6C1"}"></i></div><span>{v:.0%}</span></div>'
+        for k, v in sorted(dist.items(), key=lambda kv: -kv[1]))
+    st.markdown(f'<div class="panel wide"><h3>Recipients missed by district</h3>'
+                f'<p class="sub"><u class="sw" style="background:#E08A2E"></u>Above the overall {overall:.0%} '
+                f'<u class="sw" style="background:#9FB6C1;margin-left:.8rem"></u>At or below</p><div class="dgrid">{cells}</div></div>',
+                unsafe_allow_html=True)
+    st.markdown('<div class="foot">CatBoost trained on 5,404 households, tested on 1,443. Data: BRIGHT Integrated Household Survey of Sri Lanka 2024-25, '
                 'IFPRI, <a href="https://doi.org/10.7910/DVN/FH0DSN">doi:10.7910/DVN/FH0DSN</a> (CC BY 4.0). Nothing you enter is stored.</div>', unsafe_allow_html=True)
