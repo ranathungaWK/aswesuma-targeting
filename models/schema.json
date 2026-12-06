@@ -1,0 +1,502 @@
+{
+ "features": [
+  "hh_size",
+  "n_age0_4",
+  "n_age5_14",
+  "n_age60p",
+  "n_age70p",
+  "dep_ratio",
+  "share_female",
+  "n_absent_6m",
+  "head_age",
+  "head_edu_level",
+  "max_adult_edu",
+  "n_adult_OLplus",
+  "share_adult_literate",
+  "n_5_17_not_enrolled",
+  "n_chronic",
+  "n_long_interrupt",
+  "n_employed",
+  "n_daily_wage",
+  "n_salaried",
+  "n_self_emp_employer",
+  "n_retired",
+  "n_second_job",
+  "n_bedrooms",
+  "persons_per_bedroom",
+  "floor_area_band",
+  "min_bus",
+  "n_second_houses",
+  "n_tv",
+  "n_smartphones",
+  "n_motorcycles",
+  "basic_asset_count",
+  "n_plots",
+  "total_land_perch",
+  "tlu",
+  "n_loan_sources",
+  "repay_difficulty",
+  "n_severe_shocks",
+  "shock_job_income_loss",
+  "shock_death_illness",
+  "shock_flood_landslide",
+  "no_working_age",
+  "any_widowed_adult",
+  "head_female",
+  "head_chronic",
+  "head_ambiguous",
+  "any_public_sector",
+  "any_agri_fish_livestock",
+  "any_casual_or_construction",
+  "grid_electricity",
+  "no_internet",
+  "min_bus_code997",
+  "min_bus_code998",
+  "any_computer",
+  "washing_machine",
+  "refrigerator",
+  "any_three_wheeler",
+  "any_four_wheeler",
+  "any_titled_plot",
+  "any_govt_land_grant",
+  "owns_livestock",
+  "has_debt",
+  "any_formal_bank_loan",
+  "any_microfinance",
+  "any_moneylender_pawn",
+  "any_shop_or_food_credit",
+  "has_pension_programme",
+  "district",
+  "sector",
+  "head_marital",
+  "head_literate",
+  "head_emp_status",
+  "head_sector",
+  "dwelling_type",
+  "wall_material",
+  "roof_material",
+  "tenure",
+  "toilet_type"
+ ],
+ "numeric": [
+  "hh_size",
+  "n_age0_4",
+  "n_age5_14",
+  "n_age60p",
+  "n_age70p",
+  "dep_ratio",
+  "share_female",
+  "n_absent_6m",
+  "head_age",
+  "head_edu_level",
+  "max_adult_edu",
+  "n_adult_OLplus",
+  "share_adult_literate",
+  "n_5_17_not_enrolled",
+  "n_chronic",
+  "n_long_interrupt",
+  "n_employed",
+  "n_daily_wage",
+  "n_salaried",
+  "n_self_emp_employer",
+  "n_retired",
+  "n_second_job",
+  "n_bedrooms",
+  "persons_per_bedroom",
+  "floor_area_band",
+  "min_bus",
+  "n_second_houses",
+  "n_tv",
+  "n_smartphones",
+  "n_motorcycles",
+  "basic_asset_count",
+  "n_plots",
+  "total_land_perch",
+  "tlu",
+  "n_loan_sources",
+  "repay_difficulty",
+  "n_severe_shocks",
+  "shock_job_income_loss",
+  "shock_death_illness",
+  "shock_flood_landslide"
+ ],
+ "binary": [
+  "no_working_age",
+  "any_widowed_adult",
+  "head_female",
+  "head_chronic",
+  "head_ambiguous",
+  "any_public_sector",
+  "any_agri_fish_livestock",
+  "any_casual_or_construction",
+  "grid_electricity",
+  "no_internet",
+  "min_bus_code997",
+  "min_bus_code998",
+  "any_computer",
+  "washing_machine",
+  "refrigerator",
+  "any_three_wheeler",
+  "any_four_wheeler",
+  "any_titled_plot",
+  "any_govt_land_grant",
+  "owns_livestock",
+  "has_debt",
+  "any_formal_bank_loan",
+  "any_microfinance",
+  "any_moneylender_pawn",
+  "any_shop_or_food_credit",
+  "has_pension_programme"
+ ],
+ "categorical": {
+  "district": [
+   "Ampara",
+   "Anuradhapura",
+   "Badulla",
+   "Batticaloa",
+   "Colombo",
+   "Galle",
+   "Gampaha",
+   "Hambanthota",
+   "Jaffna",
+   "Kaluthara",
+   "Kandy",
+   "Kegalla",
+   "Kilinochchi",
+   "Kurunegala",
+   "Mannar",
+   "Matale",
+   "Matara",
+   "Missing",
+   "Monaragala",
+   "Mulativu",
+   "Nuwara Eliya",
+   "Polonnaruwa",
+   "Puttalam",
+   "Rathnapura",
+   "Trincomalee",
+   "Vavuniya"
+  ],
+  "sector": [
+   "Missing",
+   "estate",
+   "rural",
+   "urban"
+  ],
+  "head_marital": [
+   "Missing",
+   "divorced_or_separated",
+   "married_or_union",
+   "never_married",
+   "widowed"
+  ],
+  "head_literate": [
+   "Missing",
+   "cannot_read_or_write",
+   "read_and_write",
+   "read_only"
+  ],
+  "head_emp_status": [
+   "Missing",
+   "daily_wage",
+   "employer_or_self_employed",
+   "retired",
+   "salaried",
+   "unemployed",
+   "unpaid_or_contributing"
+  ],
+  "head_sector": [
+   "Missing",
+   "agri_fish_livestock",
+   "construction_or_casual",
+   "not_working",
+   "other",
+   "public_admin_health_education",
+   "unpaid_family_member"
+  ],
+  "dwelling_type": [
+   "Missing",
+   "line_room",
+   "multi_floor",
+   "other",
+   "single_floor",
+   "slum_shanty_or_temporary"
+  ],
+  "wall_material": [
+   "Missing",
+   "brick_or_block",
+   "cabook_or_clay",
+   "makeshift",
+   "stone"
+  ],
+  "roof_material": [
+   "Missing",
+   "asbestos",
+   "concrete",
+   "metal_or_takaran",
+   "thatch_or_polythene",
+   "tile"
+  ],
+  "tenure": [
+   "Missing",
+   "encroached_or_temporary",
+   "freely_received",
+   "other",
+   "owned",
+   "rent_free_employer_or_other",
+   "rented"
+  ],
+  "toilet_type": [
+   "Missing",
+   "flush_sewer_or_septic",
+   "flush_to_pit",
+   "none",
+   "pit_with_slab",
+   "unimproved"
+  ]
+ },
+ "defaults": {
+  "hh_size": 4.0,
+  "n_age0_4": 0.0,
+  "n_age5_14": 0.0,
+  "n_age60p": 1.0,
+  "n_age70p": 0.0,
+  "dep_ratio": 0.6666666666666666,
+  "share_female": 0.5,
+  "n_absent_6m": 0.0,
+  "head_age": 56.0,
+  "head_edu_level": 2.0,
+  "max_adult_edu": 2.0,
+  "n_adult_OLplus": 2.0,
+  "share_adult_literate": 1.0,
+  "n_5_17_not_enrolled": 0.0,
+  "n_chronic": 1.0,
+  "n_long_interrupt": 0.0,
+  "n_employed": 1.0,
+  "n_daily_wage": 0.0,
+  "n_salaried": 0.0,
+  "n_self_emp_employer": 0.0,
+  "n_retired": 0.0,
+  "n_second_job": 0.0,
+  "n_bedrooms": 2.0,
+  "persons_per_bedroom": 1.5,
+  "floor_area_band": 5.0,
+  "min_bus": 10.0,
+  "n_second_houses": 0.0,
+  "n_tv": 1.0,
+  "n_smartphones": 1.0,
+  "n_motorcycles": 0.0,
+  "basic_asset_count": 3.0,
+  "n_plots": 1.0,
+  "total_land_perch": 15.0,
+  "tlu": 0.0,
+  "n_loan_sources": 0.0,
+  "repay_difficulty": 0.0,
+  "n_severe_shocks": 3.0,
+  "shock_job_income_loss": 0.0,
+  "shock_death_illness": 0.0,
+  "shock_flood_landslide": 0.0,
+  "no_working_age": 0,
+  "any_widowed_adult": 0,
+  "head_female": 0,
+  "head_chronic": 0,
+  "head_ambiguous": 0,
+  "any_public_sector": 0,
+  "any_agri_fish_livestock": 0,
+  "any_casual_or_construction": 0,
+  "grid_electricity": 1,
+  "no_internet": 0,
+  "min_bus_code997": 0,
+  "min_bus_code998": 0,
+  "any_computer": 0,
+  "washing_machine": 0,
+  "refrigerator": 1,
+  "any_three_wheeler": 0,
+  "any_four_wheeler": 0,
+  "any_titled_plot": 0,
+  "any_govt_land_grant": 0,
+  "owns_livestock": 0,
+  "has_debt": 0,
+  "any_formal_bank_loan": 0,
+  "any_microfinance": 0,
+  "any_moneylender_pawn": 0,
+  "any_shop_or_food_credit": 0,
+  "has_pension_programme": 0,
+  "district": "Colombo",
+  "sector": "rural",
+  "head_marital": "married_or_union",
+  "head_literate": "read_and_write",
+  "head_emp_status": "daily_wage",
+  "head_sector": "not_working",
+  "dwelling_type": "single_floor",
+  "wall_material": "brick_or_block",
+  "roof_material": "asbestos",
+  "tenure": "owned",
+  "toilet_type": "flush_to_pit"
+ },
+ "ranges": {
+  "hh_size": [
+   1.0,
+   8.0
+  ],
+  "n_age0_4": [
+   0.0,
+   2.0
+  ],
+  "n_age5_14": [
+   0.0,
+   3.0
+  ],
+  "n_age60p": [
+   0.0,
+   3.0
+  ],
+  "n_age70p": [
+   0.0,
+   2.0
+  ],
+  "dep_ratio": [
+   0.0,
+   5.0
+  ],
+  "share_female": [
+   0.0,
+   1.0
+  ],
+  "n_absent_6m": [
+   0.0,
+   2.0
+  ],
+  "head_age": [
+   27.0,
+   83.97000000000025
+  ],
+  "head_edu_level": [
+   0.0,
+   5.0
+  ],
+  "max_adult_edu": [
+   0.0,
+   5.0
+  ],
+  "n_adult_OLplus": [
+   0.0,
+   5.0
+  ],
+  "share_adult_literate": [
+   0.0,
+   1.0
+  ],
+  "n_5_17_not_enrolled": [
+   0.0,
+   1.0
+  ],
+  "n_chronic": [
+   0.0,
+   4.0
+  ],
+  "n_long_interrupt": [
+   0.0,
+   2.0
+  ],
+  "n_employed": [
+   0.0,
+   4.0
+  ],
+  "n_daily_wage": [
+   0.0,
+   3.0
+  ],
+  "n_salaried": [
+   0.0,
+   3.0
+  ],
+  "n_self_emp_employer": [
+   0.0,
+   2.0
+  ],
+  "n_retired": [
+   0.0,
+   2.0
+  ],
+  "n_second_job": [
+   0.0,
+   2.0
+  ],
+  "n_bedrooms": [
+   1.0,
+   6.0
+  ],
+  "persons_per_bedroom": [
+   0.3333333333333333,
+   6.0
+  ],
+  "floor_area_band": [
+   1.0,
+   7.0
+  ],
+  "min_bus": [
+   1.0,
+   60.0
+  ],
+  "n_second_houses": [
+   0.0,
+   1.0
+  ],
+  "n_tv": [
+   0.0,
+   2.0
+  ],
+  "n_smartphones": [
+   0.0,
+   5.0
+  ],
+  "n_motorcycles": [
+   0.0,
+   2.0
+  ],
+  "basic_asset_count": [
+   0.0,
+   4.0
+  ],
+  "n_plots": [
+   0.0,
+   3.0
+  ],
+  "total_land_perch": [
+   0.0,
+   1040.0
+  ],
+  "tlu": [
+   0.0,
+   2.83880000000001
+  ],
+  "n_loan_sources": [
+   0.0,
+   3.0
+  ],
+  "repay_difficulty": [
+   0.0,
+   4.0
+  ],
+  "n_severe_shocks": [
+   0.0,
+   9.0
+  ],
+  "shock_job_income_loss": [
+   0.0,
+   2.0
+  ],
+  "shock_death_illness": [
+   0.0,
+   2.0
+  ],
+  "shock_flood_landslide": [
+   0.0,
+   2.0
+  ]
+ },
+ "cutoff": 0.4251721691976374,
+ "coverage": 0.291,
+ "final_model": "CatBoost"
+}

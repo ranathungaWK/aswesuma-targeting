@@ -1,0 +1,301 @@
+{
+ "final_model": "CatBoost",
+ "best_params": {
+  "LightGBM": {
+   "n_estimators": 364,
+   "learning_rate": 0.02746081458579229,
+   "num_leaves": 10,
+   "min_child_samples": 49,
+   "subsample": 0.8041555355630957,
+   "colsample_bytree": 0.4116286712312927,
+   "reg_lambda": 0.01167810042090592,
+   "reg_alpha": 0.26217750528126527
+  },
+  "XGBoost": {
+   "n_estimators": 346,
+   "learning_rate": 0.03481885329588267,
+   "max_depth": 4,
+   "min_child_weight": 3,
+   "subsample": 0.737904045063705,
+   "colsample_bytree": 0.5868375770319533,
+   "reg_lambda": 0.06690900467228232,
+   "reg_alpha": 0.3240337027217143,
+   "gamma": 0.5532337960285346
+  },
+  "CatBoost": {
+   "iterations": 164,
+   "learning_rate": 0.146962368105409,
+   "depth": 5,
+   "l2_leaf_reg": 8.341106432362084,
+   "bagging_temperature": 0.020584494295802447,
+   "rsm": 0.9819459112971965,
+   "border_count": 64,
+   "max_ctr_complexity": 1
+  }
+ },
+ "logreg_C": 0.1,
+ "cv_mean": {
+  "Majority class": {
+   "roc_auc": 0.5,
+   "pr_auc": 0.2928,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "Logistic regression": {
+   "roc_auc": 0.7954,
+   "pr_auc": 0.5802,
+   "precision": 0.5641,
+   "recall": 0.5609,
+   "f1": 0.5623
+  },
+  "LightGBM": {
+   "roc_auc": 0.8016,
+   "pr_auc": 0.5907,
+   "precision": 0.5728,
+   "recall": 0.5698,
+   "f1": 0.5709
+  },
+  "XGBoost": {
+   "roc_auc": 0.7985,
+   "pr_auc": 0.589,
+   "precision": 0.567,
+   "recall": 0.5645,
+   "f1": 0.5651
+  },
+  "CatBoost": {
+   "roc_auc": 0.7992,
+   "pr_auc": 0.5921,
+   "precision": 0.5709,
+   "recall": 0.5674,
+   "f1": 0.5687
+  },
+  "Voting": {
+   "roc_auc": 0.8037,
+   "pr_auc": 0.5963,
+   "precision": 0.5804,
+   "recall": 0.5776,
+   "f1": 0.5786
+  },
+  "Stacking": {
+   "roc_auc": 0.8032,
+   "pr_auc": 0.5952,
+   "precision": 0.5776,
+   "recall": 0.5746,
+   "f1": 0.5754
+  }
+ },
+ "cv_std": {
+  "Majority class": {
+   "roc_auc": 0.0,
+   "pr_auc": 0.0059,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "Logistic regression": {
+   "roc_auc": 0.0203,
+   "pr_auc": 0.0398,
+   "precision": 0.0222,
+   "recall": 0.024,
+   "f1": 0.0203
+  },
+  "LightGBM": {
+   "roc_auc": 0.0191,
+   "pr_auc": 0.031,
+   "precision": 0.018,
+   "recall": 0.0347,
+   "f1": 0.0227
+  },
+  "XGBoost": {
+   "roc_auc": 0.0198,
+   "pr_auc": 0.0365,
+   "precision": 0.0198,
+   "recall": 0.0491,
+   "f1": 0.0302
+  },
+  "CatBoost": {
+   "roc_auc": 0.0175,
+   "pr_auc": 0.0258,
+   "precision": 0.0279,
+   "recall": 0.031,
+   "f1": 0.0238
+  },
+  "Voting": {
+   "roc_auc": 0.0189,
+   "pr_auc": 0.0308,
+   "precision": 0.0187,
+   "recall": 0.0391,
+   "f1": 0.0249
+  },
+  "Stacking": {
+   "roc_auc": 0.0189,
+   "pr_auc": 0.0283,
+   "precision": 0.0203,
+   "recall": 0.0435,
+   "f1": 0.0252
+  }
+ },
+ "holdout": {
+  "Majority class": {
+   "roc_auc": 0.5,
+   "pr_auc": 0.3181,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "w_roc_auc": 0.5,
+   "w_pr_auc": 0.308
+  },
+  "Logistic regression": {
+   "roc_auc": 0.8256,
+   "pr_auc": 0.6556,
+   "precision": 0.6204,
+   "recall": 0.6623,
+   "f1": 0.6407,
+   "w_roc_auc": 0.8081,
+   "w_pr_auc": 0.6213
+  },
+  "LightGBM": {
+   "roc_auc": 0.8215,
+   "pr_auc": 0.6452,
+   "precision": 0.5971,
+   "recall": 0.6231,
+   "f1": 0.6098,
+   "w_roc_auc": 0.8031,
+   "w_pr_auc": 0.6078
+  },
+  "XGBoost": {
+   "roc_auc": 0.8169,
+   "pr_auc": 0.639,
+   "precision": 0.5992,
+   "recall": 0.6383,
+   "f1": 0.6181,
+   "w_roc_auc": 0.7973,
+   "w_pr_auc": 0.6036
+  },
+  "CatBoost": {
+   "roc_auc": 0.8118,
+   "pr_auc": 0.6321,
+   "precision": 0.6017,
+   "recall": 0.6253,
+   "f1": 0.6132,
+   "w_roc_auc": 0.7947,
+   "w_pr_auc": 0.5963
+  },
+  "Voting": {
+   "roc_auc": 0.82,
+   "pr_auc": 0.6434,
+   "precision": 0.6004,
+   "recall": 0.6318,
+   "f1": 0.6157,
+   "w_roc_auc": 0.8013,
+   "w_pr_auc": 0.6074
+  },
+  "Stacking": {
+   "roc_auc": 0.8201,
+   "pr_auc": 0.6447,
+   "precision": 0.5967,
+   "recall": 0.6253,
+   "f1": 0.6106,
+   "w_roc_auc": 0.8016,
+   "w_pr_auc": 0.6082
+  }
+ },
+ "bootstrap_vs_logreg": {
+  "CatBoost": {
+   "roc_auc": {
+    "diff": -0.013840179251465856,
+    "ci_low": -0.025454448478123656,
+    "ci_high": -0.0024307264276245176
+   },
+   "pr_auc": {
+    "diff": -0.023478478584899265,
+    "ci_low": -0.050874994864658796,
+    "ci_high": 0.0008695290789360964
+   }
+  },
+  "LightGBM": {
+   "roc_auc": {
+    "diff": -0.004120392511114845,
+    "ci_low": -0.013098046425886287,
+    "ci_high": 0.005677260632268707
+   },
+   "pr_auc": {
+    "diff": -0.010395840463005235,
+    "ci_low": -0.03328302285732629,
+    "ci_high": 0.01343560867145845
+   }
+  },
+  "XGBoost": {
+   "roc_auc": {
+    "diff": -0.00866588731246798,
+    "ci_low": -0.017973495888479237,
+    "ci_high": 0.0008102019496148452
+   },
+   "pr_auc": {
+    "diff": -0.016587334345850135,
+    "ci_low": -0.03764454501777216,
+    "ci_high": 0.005006542568733854
+   }
+  }
+ },
+ "targeting_at_29_1pct": {
+  "CatBoost": {
+   "recipients reached (recall)": 53.79,
+   "exclusion error": 46.21,
+   "inclusion error": 43.09
+  },
+  "Logistic regression": {
+   "recipients reached (recall)": 56.57,
+   "exclusion error": 43.43,
+   "inclusion error": 40.13
+  },
+  "Random selection": {
+   "recipients reached (recall)": 29.1,
+   "exclusion error": 70.9,
+   "inclusion error": 69.2
+  }
+ },
+ "brier": {
+  "Brier raw": 0.16247,
+  "Brier calibrated": 0.16218,
+  "Brier constant prior": 0.21755
+ },
+ "miss_rate_overall": 0.41989220970112695,
+ "miss_rate_by_sector": {
+  "estate": 0.1397,
+  "rural": 0.4434,
+  "urban": 0.5578
+ },
+ "miss_rate_by_head": {
+  "Female head": 0.3341,
+  "Male head": 0.4445
+ },
+ "miss_rate_by_district": {
+  "Mannar": 0.1786,
+  "Nuwara Eliya": 0.243,
+  "Jaffna": 0.25,
+  "Galle": 0.2746,
+  "Kilinochchi": 0.2917,
+  "Badulla": 0.3152,
+  "Monaragala": 0.3293,
+  "Rathnapura": 0.3511,
+  "Matale": 0.3544,
+  "Mulativu": 0.3667,
+  "Kaluthara": 0.3725,
+  "Kandy": 0.3727,
+  "Batticaloa": 0.3846,
+  "Kegalla": 0.4,
+  "Ampara": 0.4028,
+  "Matara": 0.4074,
+  "Hambanthota": 0.4688,
+  "Puttalam": 0.5,
+  "Trincomalee": 0.5,
+  "Polonnaruwa": 0.5806,
+  "Vavuniya": 0.5833,
+  "Colombo": 0.604,
+  "Kurunegala": 0.6129,
+  "Anuradhapura": 0.6286,
+  "Gampaha": 0.7217
+ }
+}

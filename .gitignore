@@ -13,3 +13,5 @@ data/raw/
 catboost_info/
 .streamlit/secrets.toml
 data/processed/
+reports/optuna.db
+.venv/
