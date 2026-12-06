@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# raw survey data and brief (not redistributed)
+BRIGHT_SriLanka_2024_2025/
+Guidelines.pdf
+data/raw/
+# large derived artefacts
+*.parquet
+*.joblib
+catboost_info/
+.streamlit/secrets.toml
