@@ -435,6 +435,18 @@ print(f"FINAL MODEL: {FINAL}")
 print(f"gap to logistic regression (CV PR-AUC): {CVT[FINAL].pr_auc.mean() - CVT['Logistic regression'].pr_auc.mean():+.4f}")
 
 # %% [markdown]
+# ## 10b. Final model override (decision R2, made after the hold-out was seen)
+# - The rule above picks CatBoost, but its CV PR-AUC edge over LightGBM is 0.001, a tie
+# - The user chose LightGBM, which scored higher on the hold-out
+# - This choice is post-hoc: the hold-out is no longer a fully untouched test for LightGBM vs CatBoost
+# - All hold-out numbers are still reported for every model
+
+# %%
+RULE_PICK = FINAL
+FINAL = "LightGBM"
+print(f"rule pick: {RULE_PICK} | final model after override R2: {FINAL}")
+
+# %% [markdown]
 # ## 11. Hold-out evaluation
 # - All models refit on the full training portion with tuned settings, scored once on the hold-out
 # - Cutoffs come from training out-of-fold scores, not from the hold-out

@@ -1,5 +1,5 @@
 {
- "final_model": "CatBoost",
+ "final_model": "LightGBM",
  "best_params": {
   "LightGBM": {
    "n_estimators": 364,
@@ -202,18 +202,6 @@
   }
  },
  "bootstrap_vs_logreg": {
-  "CatBoost": {
-   "roc_auc": {
-    "diff": -0.013840179251465856,
-    "ci_low": -0.025454448478123656,
-    "ci_high": -0.0024307264276245176
-   },
-   "pr_auc": {
-    "diff": -0.023478478584899265,
-    "ci_low": -0.050874994864658796,
-    "ci_high": 0.0008695290789360964
-   }
-  },
   "LightGBM": {
    "roc_auc": {
     "diff": -0.004120392511114845,
@@ -237,13 +225,25 @@
     "ci_low": -0.03764454501777216,
     "ci_high": 0.005006542568733854
    }
+  },
+  "CatBoost": {
+   "roc_auc": {
+    "diff": -0.013840179251465856,
+    "ci_low": -0.025454448478123656,
+    "ci_high": -0.0024307264276245176
+   },
+   "pr_auc": {
+    "diff": -0.023478478584899265,
+    "ci_low": -0.050874994864658796,
+    "ci_high": 0.0008695290789360964
+   }
   }
  },
  "targeting_at_29_1pct": {
-  "CatBoost": {
-   "recipients reached (recall)": 53.79,
-   "exclusion error": 46.21,
-   "inclusion error": 43.09
+  "LightGBM": {
+   "recipients reached (recall)": 54.55,
+   "exclusion error": 45.45,
+   "inclusion error": 42.37
   },
   "Logistic regression": {
    "recipients reached (recall)": 56.57,
@@ -257,45 +257,45 @@
   }
  },
  "brier": {
-  "Brier raw": 0.16247,
-  "Brier calibrated": 0.16218,
+  "Brier raw": 0.15837,
+  "Brier calibrated": 0.15831,
   "Brier constant prior": 0.21755
  },
- "miss_rate_overall": 0.41989220970112695,
+ "miss_rate_overall": 0.418422341989221,
  "miss_rate_by_sector": {
   "estate": 0.1397,
-  "rural": 0.4434,
-  "urban": 0.5578
+  "rural": 0.4311,
+  "urban": 0.6073
  },
  "miss_rate_by_head": {
-  "Female head": 0.3341,
-  "Male head": 0.4445
+  "Female head": 0.3407,
+  "Male head": 0.4407
  },
  "miss_rate_by_district": {
-  "Mannar": 0.1786,
-  "Nuwara Eliya": 0.243,
-  "Jaffna": 0.25,
-  "Galle": 0.2746,
-  "Kilinochchi": 0.2917,
-  "Badulla": 0.3152,
-  "Monaragala": 0.3293,
-  "Rathnapura": 0.3511,
-  "Matale": 0.3544,
-  "Mulativu": 0.3667,
+  "Mulativu": 0.1667,
+  "Matale": 0.2532,
+  "Galle": 0.2606,
+  "Rathnapura": 0.2606,
+  "Jaffna": 0.2625,
+  "Ampara": 0.2639,
+  "Monaragala": 0.2683,
+  "Nuwara Eliya": 0.3084,
+  "Kilinochchi": 0.3333,
   "Kaluthara": 0.3725,
-  "Kandy": 0.3727,
-  "Batticaloa": 0.3846,
+  "Mannar": 0.3929,
+  "Batticaloa": 0.4,
   "Kegalla": 0.4,
-  "Ampara": 0.4028,
-  "Matara": 0.4074,
-  "Hambanthota": 0.4688,
-  "Puttalam": 0.5,
-  "Trincomalee": 0.5,
+  "Badulla": 0.4022,
+  "Hambanthota": 0.4219,
+  "Matara": 0.4568,
+  "Kandy": 0.4818,
+  "Kurunegala": 0.5403,
   "Polonnaruwa": 0.5806,
   "Vavuniya": 0.5833,
-  "Colombo": 0.604,
-  "Kurunegala": 0.6129,
+  "Puttalam": 0.6154,
   "Anuradhapura": 0.6286,
-  "Gampaha": 0.7217
+  "Colombo": 0.6711,
+  "Trincomalee": 0.6818,
+  "Gampaha": 0.6957
  }
 }

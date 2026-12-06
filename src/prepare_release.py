@@ -82,7 +82,7 @@ coursework.
 
 ## Reference results
 
-A tuned logistic regression and gradient boosting models reach ROC-AUC of about 0.81 to 0.83 on villages held out of training. The best CatBoost model reaches about 54% of recipients when flagging the top 29.1% of households.
+A tuned logistic regression and gradient boosting models reach ROC-AUC of about 0.81 to 0.83 on villages held out of training. The final LightGBM model reaches about 55% of recipients when flagging the top 29.1% of households.
 
 ## Citation
 

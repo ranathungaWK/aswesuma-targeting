@@ -28,8 +28,8 @@ The data come from the BRIGHT Integrated Household Survey of Sri Lanka 2024-25 (
 - Features: 77 household-level features. Receipt, other transfers, spending, food insecurity, income amounts, weights, IDs, ethnicity and religion are excluded.
 - Validation: 20% of village-sized sampling groups per district are held out; training uses 5-fold grouped cross-validation.
 - Models: majority baseline, tuned logistic regression, LightGBM, XGBoost and CatBoost (Optuna, 30 trials each), plus voting and stacking.
-- Final model: CatBoost, chosen by a rule fixed beforehand (best single model by cross-validated PR-AUC).
-- Results on the hold-out: ROC-AUC 0.81, PR-AUC 0.63. Flagging the top 29.1% of households reaches about 54% of actual recipients. A tuned logistic regression performs about as well, which is reported openly.
+- Final model: LightGBM. The rule fixed beforehand (best single model by cross-validated PR-AUC) picked CatBoost, but LightGBM was chosen instead after the hold-out was seen. This is a post-hoc choice, noted in `journal/DECISIONS.md` (R2). The two are tied in cross-validation.
+- Results on the hold-out: ROC-AUC 0.82, PR-AUC 0.65. Flagging the top 29.1% of households reaches about 55% of actual recipients. A tuned logistic regression performs about as well, which is reported openly.
 
 ## Repository layout
 

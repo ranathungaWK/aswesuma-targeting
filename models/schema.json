@@ -496,7 +496,7 @@
    2.0
   ]
  },
- "cutoff": 0.4251721691976374,
+ "cutoff": 0.42123924190744666,
  "coverage": 0.291,
- "final_model": "CatBoost"
+ "final_model": "LightGBM"
 }

@@ -620,5 +620,5 @@ else:
                 f'<p class="sub"><u class="sw" style="background:#E08A2E"></u>Above the overall {overall:.0%} '
                 f'<u class="sw" style="background:#9FB6C1;margin-left:.8rem"></u>At or below</p><div class="dgrid">{cells}</div></div>',
                 unsafe_allow_html=True)
-    st.markdown('<div class="foot">CatBoost trained on 5,404 households, tested on 1,443. Data: BRIGHT Integrated Household Survey of Sri Lanka 2024-25, '
+    st.markdown(f'<div class="foot">{fm} trained on 5,404 households, tested on 1,443. Data: BRIGHT Integrated Household Survey of Sri Lanka 2024-25, '
                 'IFPRI, <a href="https://doi.org/10.7910/DVN/FH0DSN">doi:10.7910/DVN/FH0DSN</a> (CC BY 4.0). Nothing you enter is stored.</div>', unsafe_allow_html=True)
