@@ -586,7 +586,7 @@ else:
 
     c1, c2, c3 = st.columns([5, 4, 5], gap="medium")
     with c1:
-        order = ["Logistic regression", "LightGBM", "XGBoost", fm, "Voting", "Stacking", "Majority class"]
+        order = list(dict.fromkeys(["Logistic regression", "LightGBM", "XGBoost", "CatBoost", "Voting", "Stacking", "Majority class"]))
         rows = ""
         for name in sorted([o for o in order if o in ho], key=lambda n: -ho[n]["pr_auc"]):
             final = name == fm
