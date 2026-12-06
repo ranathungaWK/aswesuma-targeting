@@ -8,9 +8,10 @@ and wraps the final model in a Streamlit app.
 
 | What | Link |
 |---|---|
+| Code (GitHub) | https://github.com/ranathungaWK/aswesuma-targeting |
 | Published dataset (Hugging Face) | https://huggingface.co/datasets/ranathungaWK/sri-lanka-aswesuma-household-features |
 | Source survey | https://doi.org/10.7910/DVN/FH0DSN |
-| Deployed app | to be added after deployment |
+| Deployed app (Streamlit) | https://aswesuma-targeting-ranathungawk.streamlit.app/ |
 
 ## Data
 

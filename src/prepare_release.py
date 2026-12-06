@@ -84,6 +84,11 @@ coursework.
 
 A tuned logistic regression and gradient boosting models reach ROC-AUC of about 0.81 to 0.83 on villages held out of training. The final LightGBM model reaches about 55% of recipients when flagging the top 29.1% of households.
 
+## Related links
+
+- Code: https://github.com/ranathungaWK/aswesuma-targeting
+- Live app: https://aswesuma-targeting-ranathungawk.streamlit.app/
+
 ## Citation
 
 IFPRI (2026). BRIGHT Integrated Household Survey of Sri Lanka, 2024-2025. https://doi.org/10.7910/DVN/FH0DSN
