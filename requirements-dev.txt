@@ -1,6 +1,5 @@
 # Full pipeline: rebuild the dataset, retrain and rerun the notebook
 -r requirements.txt
-lightgbm==4.7.0
 xgboost==3.2.0
 optuna==5.1.0
 shap==0.51.0
@@ -11,3 +10,4 @@ nbconvert==7.17.2
 ipykernel==7.4.0
 pytest==9.2.0
 huggingface_hub==2.6.0
+catboost==1.2.10
