@@ -9,9 +9,14 @@ Guidelines.pdf
 data/raw/
 # large derived artefacts
 *.parquet
-*.joblib
 catboost_info/
 .streamlit/secrets.toml
 data/processed/
 reports/optuna.db
 .venv/
+!models/aswesuma_model.joblib
+# Office lock files, test cache and generated release folder
+~$*
+.pytest_cache/
+data/release/
+
