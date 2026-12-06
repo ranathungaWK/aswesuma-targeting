@@ -1,15 +1,10 @@
 name: Model check
 
-# Runs on pull requests that change the model. Merge only if it passes, then
+# Runs on every pull request (so it can be a required check). The model
+# comparison runs only when the model file changed. Merge only if it passes, then
 # Streamlit Cloud redeploys from main and the new model goes live.
 on:
   pull_request:
-    paths:
-      - "models/**"
-      - "reports/metrics.json"
-      - "app/**"
-      - "src/modeling.py"
-      - "requirements.txt"
 
 jobs:
   check:
@@ -27,19 +22,27 @@ jobs:
       - name: Install runtime requirements
         run: pip install -r requirements.txt
 
-      - name: Fetch the current live model from the base branch
-        run: git show "origin/${{ github.base_ref }}:models/aswesuma_model.joblib" > "$RUNNER_TEMP/current.joblib"
-
-      - name: Metrics file must be updated with the model
+      - name: Did the model change?
+        id: changed
         run: |
           if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -q '^models/aswesuma_model.joblib$'; then
-            git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -q '^reports/metrics.json$' \
-              || { echo "models/ changed but reports/metrics.json did not. Update both together."; exit 1; }
+            echo "model=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "model=false" >> "$GITHUB_OUTPUT"
+            echo "Model file unchanged, comparison skipped." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: Metrics file must be updated with the model
+        if: steps.changed.outputs.model == 'true'
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -q '^reports/metrics.json$'             || { echo "models/ changed but reports/metrics.json did not. Update both together."; exit 1; }
+
       - name: Compare candidate with the current model on the frozen hold-out
-        run: python scripts/compare_models.py "$RUNNER_TEMP/current.joblib" models/aswesuma_model.joblib | tee -a "$GITHUB_STEP_SUMMARY"
-        shell: bash
+        if: steps.changed.outputs.model == 'true'
+        run: |
+          git show "origin/${{ github.base_ref }}:models/aswesuma_model.joblib" > "$RUNNER_TEMP/current.joblib"
+          python scripts/compare_models.py "$RUNNER_TEMP/current.joblib" models/aswesuma_model.joblib | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"
 
       - name: Open both app pages with the candidate model
         run: python scripts/smoke_app.py
