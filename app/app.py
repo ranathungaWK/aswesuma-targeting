@@ -581,7 +581,7 @@ else:
                 + tile(f'{cb["roc_auc"]:.2f}', "ROC-AUC", "Ranking quality. Chance is 0.50")
                 + tile(f'{cb["pr_auc"]:.2f}', "PR-AUC", f'Precision. Guessing "no" gives {ho["Majority class"]["pr_auc"]:.2f}')
                 + tile(f"{reach:.0f}%", "Recipients reached", f"Flagging the top {coverage:.1%}. Random: {coverage:.0%}")
-                + tile(f"{miss:.0f}%", "Recipients missed", "Real recipients not flagged")
+                + tile(f"{miss:.0f}%", "Recipients missed", "On the hold-out")
                 + '</div>', unsafe_allow_html=True)
 
     c1, c2, c3 = st.columns([5, 4, 5], gap="medium")
@@ -602,7 +602,7 @@ else:
                     f'<span>{v:.0%}</span></div>')
         body = "".join(bar(k.capitalize(), v) for k, v in metrics["miss_rate_by_sector"].items()) + \
                "".join(bar(k, v) for k, v in metrics["miss_rate_by_head"].items())
-        st.markdown(f'<div class="panel"><h3>Who gets missed</h3><p class="sub">Recipients not flagged. Overall {metrics["miss_rate_overall"]:.0%}.</p>{body}</div>',
+        st.markdown(f'<div class="panel"><h3>Who gets missed</h3><p class="sub">All scored households. Overall {metrics["miss_rate_overall"]:.0%}.</p>{body}</div>',
                     unsafe_allow_html=True)
     with c3:
         lim = ["Receipt is not eligibility", "No application or rejection data", "One survey round, 2024-25",
