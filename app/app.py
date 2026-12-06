@@ -255,10 +255,22 @@ html{font-size:clamp(13px,1.95vh,22px)}
 [data-baseweb="input"] input{font-weight:600;color:var(--ink)}
 [data-testid="stNumberInput"] button{background:transparent}
 [data-testid="stCheckbox"] label p{font-size:.86rem;font-weight:600;color:var(--ink)}
-.derived{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--line)}
-.derived div{background:#F5F8FA;border-radius:14px;padding:.8rem 1rem}
-.derived b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
-.derived span{font-size:.72rem;color:var(--slate);font-weight:600}
+.derived{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:.6rem}
+.vt{background:#F5F8FA;border-radius:14px;padding:.75rem .9rem;display:flex;flex-direction:column;gap:.55rem;min-height:9.5rem}
+.vt .h{display:flex;justify-content:space-between;align-items:baseline}
+.vt .h span{font-size:.78rem;font-weight:700;color:var(--slate)}
+.vt .h b{font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+.dots{display:flex;flex-wrap:wrap;gap:.28rem}
+.d{width:1.05rem;height:1.05rem;border-radius:50%;background:#C9D6DD}
+.d.a{background:var(--sea)}.d.b{background:var(--amber)}
+.rooms{display:flex;flex-wrap:wrap;gap:.35rem}
+.room{border:1.5px solid #C3D0D7;border-radius:7px;padding:.25rem;display:flex;flex-wrap:wrap;gap:.2rem;min-width:2.4rem;min-height:2.4rem;align-content:center;justify-content:center;background:#fff}
+.room .d{width:.7rem;height:.7rem;background:var(--sea)}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.chip2{font-size:.78rem;font-weight:700;padding:.3rem .65rem;border-radius:8px;background:#E3EAEE;color:#8FA2AD}
+.chip2.on{background:var(--sea);color:#fff}
+.key{display:flex;gap:.8rem;font-size:.68rem;font-weight:600;color:var(--slate)}
+.key i{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.25rem}
 .dtitle{font-size:.78rem;font-weight:700;color:var(--slate);margin-top:1rem}
 /* result */
 .ring-wrap{display:flex;align-items:center;gap:1.2rem}
@@ -342,6 +354,30 @@ def result_html(prob, raw, cutoff, flagged, coverage, reasons, pension) -> str:
             f'<div class="sect">What moved the score</div>{reason_rows(reasons)}'
             f'<div class="legend"><span><u style="background:#E08A2E"></u>Raises the chance</span>'
             f'<span><u style="background:#0E6B74"></u>Lowers the chance</span></div>')
+
+
+def strip_html(u: dict, row: pd.DataFrame) -> str:
+    """Small pictures of the values the model works out from the answers."""
+    kids = u["n_age0_4"] + u["n_age5_14"]
+    dep = kids + u["n_age60p"]
+    earners = max(u["hh_size"] - dep, 0)
+    dots = lambda n, c: f'<i class="d {c}"></i>' * int(n)
+    t1 = (f'<div class="vt"><div class="h"><span>Earners and dependants</span><b>{row.dep_ratio.iloc[0]:.1f}</b></div>'
+          f'<div class="dots">{dots(earners, "a")}{dots(dep, "b")}</div>'
+          f'<div class="key"><span><i style="background:#0E6B74"></i>Earners</span><span><i style="background:#E08A2E"></i>Dependants</span></div></div>')
+    beds = max(int(u["bedrooms"]), 1)
+    base, extra = divmod(int(u["hh_size"]), beds)
+    rooms = "".join(f'<div class="room">{dots(base + (1 if i < extra else 0), "a")}</div>' for i in range(min(beds, 8)))
+    t2 = (f'<div class="vt"><div class="h"><span>People per bedroom</span><b>{row.persons_per_bedroom.iloc[0]:.1f}</b></div>'
+          f'<div class="rooms">{rooms}</div></div>')
+    owned = [("Iron", u["iron"]), ("Cooker", u["rice_cooker"]), ("Fan", u["fan"]), ("Bike", u["bicycle"])]
+    chips = "".join(f'<span class="chip2{" on" if on else ""}">{n}</span>' for n, on in owned)
+    t3 = (f'<div class="vt"><div class="h"><span>Basic appliances</span><b>{int(row.basic_asset_count.iloc[0])} of 4</b></div>'
+          f'<div class="chips">{chips}</div></div>')
+    w = min(int(u["n_women"]), int(u["hh_size"]))
+    t4 = (f'<div class="vt"><div class="h"><span>Women and girls</span><b>{row.share_female.iloc[0]:.0%}</b></div>'
+          f'<div class="dots">{dots(w, "a")}{dots(int(u["hh_size"]) - w, "")}</div></div>')
+    return f'<div class="dtitle">Calculated from your answers</div><div class="derived">{t1}{t2}{t3}{t4}</div>'
 
 
 # ----------------------------------------------------------------------------
@@ -510,13 +546,7 @@ if page == PAGES[0]:
                 S(c[2], "Flood or landslide", "shock_flood", list(SHOCK))
 
             if row is not None:
-                st.markdown(
-                    '<div class="dtitle">What the model works out from your answers</div><div class="derived">'
-                    f'<div><b>{row.dep_ratio.iloc[0]:.1f}</b><span>Dependants per working-age member</span></div>'
-                    f'<div><b>{row.persons_per_bedroom.iloc[0]:.1f}</b><span>People per bedroom</span></div>'
-                    f'<div><b>{int(row.basic_asset_count.iloc[0])} of 4</b><span>Basic appliances owned</span></div>'
-                    f'<div><b>{row.share_female.iloc[0]:.0%}</b><span>Share of women and girls</span></div></div>',
-                    unsafe_allow_html=True)
+                st.markdown(strip_html(user, row), unsafe_allow_html=True)
 
     with right:
         with st.container(key="result"):
