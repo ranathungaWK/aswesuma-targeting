@@ -70,6 +70,18 @@ python -m pytest tests
 jupyter nbconvert --to notebook --execute notebooks/aswesuma_ml_pipeline.ipynb
 ```
 
+## Ship a new model
+
+A new model goes live only after it beats the current one. Streamlit Cloud redeploys from `main`, so the check runs on a pull request first.
+
+1. Retrain with the pinned versions in `requirements-dev.txt`. Keep the 1,443 households in `eval/holdout.csv` out of training, or the check scores the model on its own training data.
+2. Replace `models/aswesuma_model.joblib` and `models/schema.json`, and update `reports/metrics.json` and the figures.
+3. Push a branch and open a pull request into `main`.
+4. The Action `Model check` (`.github/workflows/model-check.yml`) compares the new model with the live one on `eval/holdout.csv`. It passes only if PR-AUC is strictly higher, the feature list is unchanged, the scores are valid probabilities, `metrics.json` was updated, and both app pages open.
+5. If it passes, merge. Streamlit rebuilds from `main` and the app switches to the new model within a few minutes.
+
+Run the same check locally: `python scripts/compare_models.py OLD.joblib NEW.joblib`.
+
 ## Limits
 
 - Receipt is not eligibility: the survey has no application or rejection data, and answers are self-reported.
