@@ -240,8 +240,8 @@ html{font-size:clamp(13px,1.95vh,22px)}
 .brand .t{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
 .brand .s{font-size:.9rem;color:var(--slate);font-weight:500}
 /* segmented controls: page switch and section switch */
-[data-testid="stButtonGroup"]{gap:.3rem}
-[data-testid="stButtonGroup"] button[data-variant="segmented_control"]{border-radius:999px!important;border:1px solid var(--line)!important;background:#fff!important;color:var(--slate)!important;font-weight:700!important;padding:.35rem .85rem!important;min-height:2.2rem}
+[data-testid="stButtonGroup"],[data-testid="stButtonGroup"]>div{gap:.55rem!important}
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"]{border-radius:999px!important;border:1px solid var(--line)!important;background:#fff!important;color:var(--slate)!important;font-weight:700!important;padding:.35rem .95rem!important;min-height:2.2rem;margin-right:.45rem!important}
 [data-testid="stButtonGroup"] button[data-selected="true"]{background:var(--sea)!important;color:#fff!important;border-color:var(--sea)!important}
 [data-testid="stButtonGroup"] button[data-variant="segmented_control"] p{color:inherit!important}
 .st-key-nav [data-testid="stElementContainer"]{display:flex;justify-content:flex-end}
