@@ -21,3 +21,7 @@ Every modelling or pipeline decision is proposed to the user first and recorded 
 | F5 | 2026-12-06 | Head education coding | ordinal ladder, years, both | Ordinal ladder only (none, primary, O-Level, A-Level, vocational, degree and above) | Easy to explain in the app |
 | F6 | 2026-12-06 | Absent members | count all vs resident only | hh_size and age counts use resident members only. n_absent_6m kept as a separate feature | 751 members lived in the household under 6 of 12 months |
 | F7 | 2026-12-06 | English fluency feature | keep vs drop | Drop | Entangled with language and ethnicity, excluded under D6 |
+| F8 | 2026-12-06 | Interview month | feature vs diagnostics | Diagnostics only (stored as diag_interview_month, not a model feature) | Not something an officer enters |
+| F9 | 2026-12-06 | Leakage veto list | see FEATURE_PROPOSAL section 4 | Veto any_loan_for_food and able_to_save. Keep any_govt_land_grant, tenure freely received, bank and microfinance loan flags | Plain household circumstances vs items close to excluded modules |
+| F10 | 2026-12-06 | Land outliers | as proposed | Kuruni plots set to missing. Winsorise land area at the 99.5th percentile | No standard area for kuruni |
+| F11 | 2026-12-06 | Migration and remittances | now vs later | Later experiment after the first working model | Outside core set (D2) |

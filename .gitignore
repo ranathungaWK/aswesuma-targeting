@@ -12,3 +12,4 @@ data/raw/
 *.joblib
 catboost_info/
 .streamlit/secrets.toml
+data/processed/
