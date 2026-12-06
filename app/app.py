@@ -301,7 +301,7 @@ html{font-size:clamp(13px,1.95vh,22px)}
 .tile .v{font-size:2.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .tile .l{font-size:.84rem;font-weight:700;margin-top:.3rem}
 .tile .n{font-size:.76rem;color:var(--slate);margin-top:.15rem;line-height:1.35}
-.panel{min-height:17.6rem}
+.panel{min-height:20.6rem}
 .panel.wide{margin-top:.9rem;min-height:0}
 .dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:.2rem 1.4rem}
 .dcell{display:grid;grid-template-columns:6.2rem 1fr 2.4rem;gap:.5rem;align-items:center;font-size:.78rem;padding:.12rem 0}
